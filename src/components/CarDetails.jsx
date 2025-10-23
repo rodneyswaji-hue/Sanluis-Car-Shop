@@ -1,44 +1,102 @@
-import React, { useState } from 'react';
-import Chat from './Chat.jsx';
+import React, { useState, useEffect } from 'react';
+import CarList from './CarList';
 
-function CarDetails({ car }) {
-  const [showChat, setShowChat] = useState(false);
+function Browse() {
+  const [cars, setCars] = useState([]);
+  const [filters, setFilters] = useState({
+    brand: '',
+    minPrice: '',
+    maxPrice: '',
+    year: '',
+  });
+  const [selectedType, setSelectedType] = useState('used');
 
-  if (!car) return <div className="container mx-auto px-4 py-8">Select a car to view details</div>;
+  useEffect(() => {
+    fetch('http://localhost:3005/cars')
+      .then(response => response.json())
+      .then(data => setCars(data));
+  }, []);
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target;
+    setFilters(prev => ({ ...prev, [name]: value }));
+  };
+
+  const filteredCars = cars.filter(car => {
+    const brandMatch = filters.brand === '' || car.brand.toLowerCase().includes(filters.brand.toLowerCase());
+    const priceMatch = (filters.minPrice === '' || car.price >= parseInt(filters.minPrice)) &&
+                       (filters.maxPrice === '' || car.price <= parseInt(filters.maxPrice));
+    const yearMatch = filters.year === '' || car.year === parseInt(filters.year);
+    const typeMatch = selectedType === 'used' ? car.condition === 'Used' : car.condition === 'New';
+    return brandMatch && priceMatch && yearMatch && typeMatch;
+  });
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="bg-white shadow-lg rounded-lg overflow-hidden">
-        <img src={car.image_url} alt={car.model} className="w-full h-64 object-cover" />
-        <div className="p-6">
-          <h1 className="text-3xl font-bold mb-4">{car.brand} {car.model}</h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <p className="text-2xl font-semibold text-blue-600 mb-2">${car.price.toLocaleString()}</p>
-              <p className="mb-2"><strong>Year:</strong> {car.year}</p>
-              <p className="mb-2"><strong>Condition:</strong> {car.condition}</p>
-              <p className="mb-4"><strong>Description:</strong> {car.description}</p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Seller Information</h3>
-              <p className="mb-1"><strong>Name:</strong> {car.seller.name}</p>
-              <p className="mb-4"><strong>Contact:</strong> {car.seller.contact}</p>
-              <button
-                onClick={() => setShowChat(true)}
-                className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors"
-              >
-                Chat with Seller
-              </button>
-            </div>
-          </div>
-          <div className="mt-6">
-            <p><strong>Source:</strong> <a href={car.source} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">{car.source}</a></p>
-          </div>
+      <h1 className="text-3xl font-bold mb-8">Browse Cars</h1>
+      <div className="mb-8">
+        <div className="mb-4">
+          <label className="mr-4">
+            <input
+              type="radio"
+              name="type"
+              value="used"
+              checked={selectedType === 'used'}
+              onChange={(e) => setSelectedType(e.target.value)}
+              className="mr-2"
+            />
+            Used Cars
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="type"
+              value="auction"
+              checked={selectedType === 'auction'}
+              onChange={(e) => setSelectedType(e.target.value)}
+              className="mr-2"
+            />
+            Auction Cars
+          </label>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <input
+          type="text"
+          name="brand"
+          placeholder="Brand"
+          value={filters.brand}
+          onChange={handleFilterChange}
+          className="p-2 border border-gray-300 rounded"
+        />
+        <input
+          type="number"
+          name="minPrice"
+          placeholder="Min Price"
+          value={filters.minPrice}
+          onChange={handleFilterChange}
+          className="p-2 border border-gray-300 rounded"
+        />
+        <input
+          type="number"
+          name="maxPrice"
+          placeholder="Max Price"
+          value={filters.maxPrice}
+          onChange={handleFilterChange}
+          className="p-2 border border-gray-300 rounded"
+        />
+        <input
+          type="number"
+          name="year"
+          placeholder="Year"
+          value={filters.year}
+          onChange={handleFilterChange}
+          className="p-2 border border-gray-300 rounded"
+        />
         </div>
       </div>
-      {showChat && <Chat car={car} onClose={() => setShowChat(false)} />}
+      <CarList cars={filteredCars} onSelectCar={() => {}} />
     </div>
   );
 }
 
-export default CarDetails;
+export default Browse;

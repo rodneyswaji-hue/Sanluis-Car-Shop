@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import CarList from './CarList.jsx';
+import CarList from './CarList';
 
 function Browse() {
   const [cars, setCars] = useState([]);

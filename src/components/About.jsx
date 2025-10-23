@@ -28,7 +28,7 @@ function About() {
             <li style={{ background: 'url("https://cdn-icons-png.flaticon.com/512/5610/5610944.png") no-repeat left center', backgroundSize: '20px', paddingLeft: '30px', marginBottom: '10px', color: '#333', lineHeight: '1.6em' }}>Mobile-first and hyper-personalized user experiences</li>
             <li style={{ background: 'url("https://cdn-icons-png.flaticon.com/512/5610/5610944.png") no-repeat left center', backgroundSize: '20px', paddingLeft: '30px', marginBottom: '10px', color: '#333', lineHeight: '1.6em' }}>Seamless access to spare parts, accessories, and maintenance services</li>
           </ul>
-          <p style={{ color: '#333', lineHeight: '1.6em' }}>With these innovations, Sanluisauto is shaping the future of mobility — empowering customers, dealers, and partners with smarter, faster, and safer automotive solutions across Africa.</p>
+          <p style={{ color: '#333', lineHeight: '1.6em' }}>With these innovations, Sanluis is shaping the future of mobility — empowering customers, dealers, and partners with smarter, faster, and safer automotive solutions across Africa.</p>
         </div>
       </div>
 

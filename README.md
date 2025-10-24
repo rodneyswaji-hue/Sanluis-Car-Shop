@@ -32,6 +32,12 @@ LICENSE
 MIT License
 
 Copyright (c) 2025 Jacklyne Owuor
+Copyright (c) 2025 Rodney Swaji
+Copyright (c) 2025 Collins Thuo
+Copyright (c) 2025 Omar Edin
+
+
+
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

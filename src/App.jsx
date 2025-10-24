@@ -1,28 +1,64 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Home from './routes/Home'
-import Browse from './routes/Browse'
-import CarDetails from './routes/CarDetails'
-import SellForm from './routes/SellForm'
-import Profile from './routes/Profile'
 
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Home from './components/Home';
+import Browse from './components/Browse';
+import CarDetails from './components/CarDetails.jsx';
+import About from './components/About';
+import Contact from './components/Contact';
+import Login from './components/Login.jsx';
+import Signup from './components/Signup.jsx';
+import Profile from './components/Profile.jsx';
+import AddCarForm from './components/AddCarForm.jsx';
+import SellCarForm from './components/SellCarForm.jsx';
+import Footer from './components/Footer.jsx';
+import './App.css';
 
-export default function App(){
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
+  const [showSellCarForm, setShowSellCarForm] = useState(false);
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUser(null);
+  };
+
+  const handleSellCarClick = () => {
+    setShowSellCarForm(true);
+  };
+
+  const handleCloseSellCarForm = () => {
+    setShowSellCarForm(false);
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
-      <main className="container mx-auto p-4">
+    <Router>
+      <div className="App">
+        <Header
+          isLoggedIn={isLoggedIn}
+          user={user}
+          onLogout={handleLogout}
+          onSellCarClick={handleSellCarClick}
+        />
         <Routes>
-          <Route path="/" element={<Home/>} />
-          <Route path="/browse" element={<Browse/>} />
-          <Route path="/car/:id" element={<CarDetails/>} />
-          <Route path="/sell" element={<SellForm/>} />
-          <Route path="/profile" element={<Profile/>} />
+          <Route path="/" element={<Home />} />
+          <Route path="/browse" element={<Browse />} />
+          <Route path="/car/:id" element={<CarDetails />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/add-car" element={<AddCarForm />} />
         </Routes>
-      </main>
-    </div>
-  )
+        <Footer />
+        {showSellCarForm && (
+          <SellCarForm onClose={handleCloseSellCarForm} />
+        )}
+      </div>
+    </Router>
+  );
 }
 
- 
+export default App;

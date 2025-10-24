@@ -31,6 +31,10 @@ LICENSE
 
 MIT License
 
+
+Copyright (c) 2025  Collins Thuo
+Copyright (c) 2025  Rodney Swaji
+Copyright (c) 2025  Jacklyne Owuor
 Copyright (c) 2025  omar edin
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

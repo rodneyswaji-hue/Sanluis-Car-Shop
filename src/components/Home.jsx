@@ -9,7 +9,7 @@ function Home() {
   };
 
   return (
-    <section className="home-section">
+    <section className="home-section h-screen">
       <div className="home-content">
         <h1 className="home-title">Welcome to Sanluis Autoshop</h1>
         <p className="home-description">Buy & Sell Cars with Fast & Affordable Financing. Get access to trusted vehicles and smooth transactions every day.</p>

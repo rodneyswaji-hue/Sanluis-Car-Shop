@@ -1,4 +1,4 @@
-/* === Fix global overrides and ensure bright, consistent UI === */
+
 
 .sell-car-form input,
 .sell-car-form textarea,
@@ -19,28 +19,16 @@
   font-weight: 600;
 }
 
-.sell-car-form button[type="button"] {
-  background-color: #6c757d !important;
-  color: white !important;
-  font-weight: 600;
-}
-
-.sell-car-form-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+.sell-car-form-page {
+  padding: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; 
+  min-height: 80vh;
 }
 
 .sell-car-form {
-  background:  rgb(22, 10, 10);
+  background: rgb(22, 10, 10);
   padding: 24px;
   border-radius: 8px;
   max-width: 500px;

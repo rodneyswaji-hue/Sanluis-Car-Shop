@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
 
-function Header({ isLoggedIn, user, onLogout, onSellCarClick }) {
+function Header({ isLoggedIn, user, onLogout }) {
   return (
     <header className="header">
       <div className="header-container">
@@ -11,7 +11,7 @@ function Header({ isLoggedIn, user, onLogout, onSellCarClick }) {
           <ul className="header-nav-list">
             <li><Link to="/" className="header-nav-link">Home</Link></li>
             <li><Link to="/browse" className="header-nav-link">Cars</Link></li>
-            <li><button onClick={onSellCarClick} className="header-sell-button">Sell a Car</button></li>
+            <li><Link to="/sell-car" className="header-sell-button">Sell a Car</Link></li>
             <li><Link to="/about" className="header-nav-link">About</Link></li>
             <li><Link to="/contact" className="header-nav-link">Contact Us</Link></li>
             {isLoggedIn ? (

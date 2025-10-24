@@ -17,18 +17,10 @@ import './App.css';
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
-  const [showSellCarForm, setShowSellCarForm] = useState(false);
+
   const handleLogout = () => {
     setIsLoggedIn(false);
     setUser(null);
-  };
-
-  const handleSellCarClick = () => {
-    setShowSellCarForm(true);
-  };
-
-  const handleCloseSellCarForm = () => {
-    setShowSellCarForm(false);
   };
 
   return (
@@ -38,7 +30,6 @@ function App() {
           isLoggedIn={isLoggedIn}
           user={user}
           onLogout={handleLogout}
-          onSellCarClick={handleSellCarClick}
         />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -50,11 +41,9 @@ function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/add-car" element={<AddCarForm />} />
+          <Route path="/sell-car" element={<SellCarForm />} />
         </Routes>
         <Footer />
-        {showSellCarForm && (
-          <SellCarForm onClose={handleCloseSellCarForm} />
-        )}
       </div>
     </Router>
   );

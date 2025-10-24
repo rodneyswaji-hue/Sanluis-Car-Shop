@@ -39,10 +39,17 @@ export default function Footer() {
         
         <div>
           <h3 className="font-semibold mb-3 text-white">INFORMATION</h3>
-          <ul className="space-y-2 text-sm">
-            <li>About Us</li>
-            <li>Contacts</li>
-          </ul>
+          <div className="grid text-white grid-cols-1 gap-6">
+            <a href="#about-us" id="about-us" className="text-white hover:text-underline transition">
+              About Us
+            </a>
+            <a href="#contact" id="contact" className="text-white hover:text-underline transition">
+              Contact
+            </a>
+            <a href="#services" id="services" className="text-white hover:text-underline transition">
+              Services
+            </a>
+          </div>
         </div>
 
         <div>

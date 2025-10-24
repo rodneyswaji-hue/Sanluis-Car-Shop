@@ -178,6 +178,20 @@
         "name": "Test Seller",
         "contact": "07567839867"
       }
+    },
+    {
+      "id": "a82f",
+      "brand": "Test",
+      "model": "Car",
+      "price": 10000,
+      "year": 2020,
+      "condition": "Used",
+      "description": "Test car",
+      "image_url": "test.jpg",
+      "seller": {
+        "name": "Test Seller",
+        "contact": "123"
+      }
     }
   ]
 }

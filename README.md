@@ -1,4 +1,4 @@
-#  Car Marketplace — React SPA
+#  SANLUIS AUTOSHOP
 
 A single-page React application for listing, browsing, and selling cars.  
 This project demonstrates *React components, **state management, **routing, and **form handling*.
@@ -31,7 +31,7 @@ LICENSE
 
 MIT License
 
-Copyright (c) 2025 Collins Thuo
+Copyright (c) 2025 COLLINS THUO
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -94,7 +94,7 @@ function Browse() {
         />
         </div>
       </div>
-      <CarList cars={filteredCars} onSelectCar={() => {}} />
+      <CarList cars={filteredCars} />
     </div>
   );
 }

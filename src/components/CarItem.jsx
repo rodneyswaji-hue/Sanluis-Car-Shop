@@ -13,10 +13,10 @@ function CarItem({ car }) {
           to={`/car/${car.id}`}
           style={{ marginTop: '0.5rem', display: 'inline-block', backgroundColor: '#3B82F6', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', textDecoration: 'none' }}
         >
-          View Details.
+          View Details
         </Link>
       </div>
-    </div> 
+    </div>
   );
 }
 

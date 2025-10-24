@@ -17,15 +17,14 @@ const SellCarForm = ({ onClose }) => {
   };
 
   const handleFileChange = (e) => {
-    setFormData({ ...formData, photos: Array.from(e.target.files) });
+    setFormData({ ...formData, photos: Array.from(e.target.files) }); 
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     
     console.log('Submitting car details:', formData);
- 
-
+   
     alert('Car listing submitted!');
     onClose();
   };
@@ -43,7 +42,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.make}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="model">Model:</label>
           <input
@@ -53,7 +52,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.model}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="year">Year:</label>
           <input
@@ -63,7 +62,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.year}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="price">Price:</label>
           <input
@@ -73,7 +72,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.price}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="description">Description:</label>
           <textarea
@@ -81,7 +80,7 @@ const SellCarForm = ({ onClose }) => {
             name="description"
             value={formData.description}
             onChange={handleChange}
-          /><br /><br />
+          />
 
           <label htmlFor="photos">Upload Photos:</label>
           <input
@@ -91,7 +90,7 @@ const SellCarForm = ({ onClose }) => {
             multiple
             accept="image/*"
             onChange={handleFileChange}
-          /><br /><br />
+          />
 
           <button type="submit">Submit</button>
           <button type="button" onClick={onClose}>Cancel</button>

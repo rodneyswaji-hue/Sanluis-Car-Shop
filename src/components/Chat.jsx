@@ -7,7 +7,7 @@ function Chat({ car, onClose }) {
 
   useEffect(() => {
     // ✅ Use backticks for template literals
-    fetch(`http://localhost:3005/chats?carId=${car.id}`)
+    fetch(`https://json-server-vercel-sand-two.vercel.app/chats?carId=${car.id}`)
       .then(response => response.json())
       .then(data => {
         if (data.length > 0) {
@@ -46,7 +46,7 @@ function Chat({ car, onClose }) {
 
       if (chatId) {
         // ✅ Use backticks again
-        fetch(`http://localhost:3005/chats/${chatId}`, {
+        fetch(`https://json-server-vercel-sand-two.vercel.app/chats/${chatId}`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ function Chat({ car, onClose }) {
           alert('Failed to send message. Please try again.');
         });
       } else {
-        fetch('http://localhost:3005/chats', {
+        fetch('https://json-server-vercel-sand-two.vercel.app/chats', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

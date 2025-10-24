@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-function Header({ isLoggedIn, user, onLoginClick, onSignupClick, onLogout, onSellCarClick }) {
+function Header({ isLoggedIn, user, onLogout, onSellCarClick }) {
   return (
     <header style={{ backgroundColor: '#FFC107', color: 'black', padding: '15px 60px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>

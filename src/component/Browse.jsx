@@ -13,7 +13,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch('http://localhost:3005/cars')
+    fetch('http://localhost:3000/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);

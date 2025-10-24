@@ -1,35 +1,115 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './component/Header.jsx';
+import Home from './component/Home.jsx';
+import About from './component/About.jsx';
+import Contact from './component/Contact.jsx';
+import Login from './component/Login.jsx';
+import Signup from './component/Signup.jsx';
+import Profile from './component/profile.jsx';
+import Browse from './component/Cardetails.jsx';
+import CarDetails from './component/Caritem.jsx';
+import AddCarForm from './component/Addcarform.jsx';
+import SellCarForm from './component/Sellcarform.jsx';
+import Chat from './component/Chart.jsx';
+import AuthModal from './component/Authmodal.jsx';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+  const [showSellCarForm, setShowSellCarForm] = useState(false);
+  const [cars, setCars] = useState([]);
+  const [selectedCar, setSelectedCar] = useState(null);
+  const [showChat, setShowChat] = useState(false);
+
+  const handleLoginClick = () => {
+    setAuthMode('login');
+    setShowAuthModal(true);
+  };
+
+  const handleSignupClick = () => {
+    setAuthMode('signup');
+    setShowAuthModal(true);
+  };
+
+  const handleLogin = (userData) => {
+    setIsLoggedIn(true);
+    setUser(userData);
+    setShowAuthModal(false);
+  };
+
+  const handleSignup = (userData) => {
+    setIsLoggedIn(true);
+    setUser(userData);
+    setShowAuthModal(false);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUser(null);
+  };
+
+  const handleSellCarClick = () => {
+    setShowSellCarForm(true);
+  };
+
+  const handleCloseSellCarForm = () => {
+    setShowSellCarForm(false);
+  };
+
+  const handleAddCar = (newCar) => {
+    setCars([...cars, { ...newCar, id: cars.length + 1 }]);
+  };
+
+  const handleSelectCar = (car) => {
+    setSelectedCar(car);
+    setShowChat(true);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Router>
+      <div className="App">
+        <Header
+          isLoggedIn={isLoggedIn}
+          user={user}
+          onLoginClick={handleLoginClick}
+          onSignupClick={handleSignupClick}
+          onLogout={handleLogout}
+          onSellCarClick={handleSellCarClick}
+        />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/browse" element={<Browse />} />
+          <Route path="/car/:id" element={<CarDetails />} />
+          <Route path="/add-car" element={<AddCarForm onAddCar={handleAddCar} />} />
+        </Routes>
+        {showAuthModal && (
+          <AuthModal
+            isOpen={showAuthModal}
+            onClose={() => setShowAuthModal(false)}
+            mode={authMode}
+            onSwitchMode={setAuthMode}
+            onLogin={handleLogin}
+            onSignup={handleSignup}
+          />
+        )}
+        {showSellCarForm && (
+          <SellCarForm onClose={handleCloseSellCarForm} />
+        )}
+        {showChat && selectedCar && (
+          <Chat car={selectedCar} onClose={() => setShowChat(false)} />
+        )}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </Router>
+  );
 }
 
-export default App
+export default App;

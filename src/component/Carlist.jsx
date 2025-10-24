@@ -1,5 +1,5 @@
 import React from 'react';
-import CarItem from './CarItem';
+import CarItem from './Caritem.jsx';
 
 function CarList({ cars }) {
   return (

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Chat from './Chart.jsx';
 
 function CarItem({ car }) {
   return (

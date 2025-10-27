@@ -1,8 +1,7 @@
-
 #  Car Marketplace — React SPA
 
 A single-page React application for listing, browsing, and selling cars.  
-This project demonstrates **React components**, **state management**, **routing**, and **form handling**.
+This project demonstrates *React components, **state management, **routing, and **form handling*.
 
 ---
 

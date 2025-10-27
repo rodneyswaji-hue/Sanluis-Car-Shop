@@ -6,8 +6,8 @@ function Chat({ car, onClose }) {
   const [chatId, setChatId] = useState(null);
 
   useEffect(() => {
-    
-    fetch(`http://localhost:3005/chats?carId=${car.id}`)
+    // ✅ Use backticks for template literals
+    fetch(`https://json-server-vercel-sand-two.vercel.app/chats?carId=${car.id}`)
       .then(response => response.json())
       .then(data => {
         if (data.length > 0) {
@@ -15,16 +15,19 @@ function Chat({ car, onClose }) {
           setChatId(chat.id);
           setMessages(chat.messages);
         } else {
-          
           const initialMessages = [
-            { id: 1, sender: 'Seller', text: 'Hi! Interested in the car?', timestamp: new Date().toISOString() },
+            {
+              id: 1,
+              sender: 'Seller',
+              text: 'Hi! Interested in the car?',
+              timestamp: new Date().toISOString(),
+            },
           ];
           setMessages(initialMessages);
         }
       })
       .catch(error => {
         console.error('Error fetching chat:', error);
-        
         alert('Failed to load chat. Please try again.');
       });
   }, [car.id]);
@@ -41,10 +44,9 @@ function Chat({ car, onClose }) {
       setMessages(updatedMessages);
       setNewMessage('');
 
-     
       if (chatId) {
-    
-        fetch(`http://localhost:3005/chats/${chatId}`, {
+        // ✅ Use backticks again
+        fetch(`https://json-server-vercel-sand-two.vercel.app/chats/${chatId}`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -55,8 +57,7 @@ function Chat({ car, onClose }) {
           alert('Failed to send message. Please try again.');
         });
       } else {
-      
-        fetch('http://localhost:3005/chats', {
+        fetch('https://json-server-vercel-sand-two.vercel.app/chats', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -79,10 +80,7 @@ function Chat({ car, onClose }) {
   return (
     <div style={{
       position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
+      top: 0, left: 0, right: 0, bottom: 0,
       backgroundColor: 'rgba(0, 0, 0, 0.5)',
       display: 'flex',
       alignItems: 'center',
@@ -106,8 +104,12 @@ function Chat({ car, onClose }) {
           padding: '1rem',
           borderBottom: '1px solid #e5e7eb'
         }}>
-          <h2 style={{ fontSize: '1.125rem', fontWeight: '600' }}>Chat with Seller - {car.brand} {car.model}</h2>
-          <button onClick={onClose} style={{ color: '#6b7280', cursor: 'pointer' }}>&times;</button>
+          <h2 style={{ fontSize: '1.125rem', fontWeight: '600' }}>
+            Chat with Seller - {car.brand} {car.model}
+          </h2>
+          <button onClick={onClose} style={{ color: '#6b7280', cursor: 'pointer' }}>
+            &times;
+          </button>
         </div>
         <div style={{
           flex: 1,
@@ -130,7 +132,9 @@ function Chat({ car, onClose }) {
                 color: message.sender === 'You' ? 'white' : 'black'
               }}>
                 <p style={{ fontSize: '0.875rem' }}>{message.text}</p>
-                <p style={{ fontSize: '0.75rem', opacity: 0.75 }}>{new Date(message.timestamp).toLocaleTimeString()}</p>
+                <p style={{ fontSize: '0.75rem', opacity: 0.75 }}>
+                  {new Date(message.timestamp).toLocaleTimeString()}
+                </p>
               </div>
             </div>
           ))}

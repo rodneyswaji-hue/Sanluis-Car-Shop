@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 
 function AddCarForm({ onAddCar }) {
@@ -57,7 +58,7 @@ function AddCarForm({ onAddCar }) {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 h-screen">
       <h1 className="text-3xl font-bold mb-8">Sell Your Car</h1>
       <form onSubmit={handleSubmit} className="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

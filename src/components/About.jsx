@@ -1,8 +1,9 @@
+
 import React from 'react';
 
 function About() {
   return (
-    <div style={{ fontFamily: "'Poppins', sans-serif", margin: 0, padding: 0, backgroundColor: '#708090', color: '#333' }}>
+    <div style={{ fontFamily: "'Poppins', sans-serif", margin: 0, padding: 0, backgroundColor: '#708090', color: '#333', height: '100vh' }}>
       <header style={{ backgroundColor: '#f7b500', height: '8px', width: '100%' }}></header>
 
       <section style={{ position: 'relative', width: '100%', height: '40px', background: 'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://cdn.pixabay.com/photo/2016/11/29/12/54/car-key-1865856_1280.jpg") center/cover no-repeat', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center' }}>

@@ -1,8 +1,9 @@
+
 import React from 'react';
 
 function Contact() {
   return (
-    <div>
+    <div style={{ height: '100vh' }}>
       {}
       <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(90deg, #FDBE34 0%, #FFC107 100%)', padding: '60px 100px', borderRadius: '16px', margin: '80px auto', maxWidth: '1100px' }}>
         <div style={{ color: '#fff', maxWidth: '45%' }}>

@@ -1,0 +1,88 @@
+.about-container {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #708090;
+  color: #333;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: #f7b500;
+  height: 8px;
+  width: 100%;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://cdn.pixabay.com/photo/2016/11/29/12/54/car-key-1865856_1280.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 50px auto;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 40px 60px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.content h2 {
+  font-size: 2em;
+  font-weight: 700;
+  color: #111;
+  margin-top: 0;
+}
+
+.content p {
+  font-size: 1.05em;
+  line-height: 1.7em;
+  margin-bottom: 18px;
+  color: #444;
+}
+
+.innovation-section {
+  margin-top: 40px;
+  background-color: #f8f9fa;
+  padding: 25px 30px;
+  border-left: 6px solid #f7b500;
+  border-radius: 6px;
+}
+
+.innovation-section h3 {
+  font-size: 1.5em;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.innovation-section p {
+  color: #333;
+  line-height: 1.6em;
+}
+
+.innovation-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.innovation-section li {
+  background: url('https://cdn-icons-png.flaticon.com/512/5610/5610944.png') no-repeat left center;
+  background-size: 20px;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  color: #333;
+  line-height: 1.6em;
+}

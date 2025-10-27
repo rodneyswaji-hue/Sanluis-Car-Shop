@@ -1,5 +1,7 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './Login.css';
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -17,84 +19,51 @@ function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-   
+
     alert('Logged in successfully!');
     navigate('/');
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FFD700', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '20px',
-        borderRadius: '8px',
-        width: '400px',
-        maxWidth: '90%',
-      }}>
-        <h2 style={{ marginBottom: '20px', textAlign: 'center' }}>Log In</h2>
-        <form onSubmit={handleSubmit}>
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Email:</label>
+    <div className="login-page">
+      <div className="login-form-container">
+        <h2 className="login-title">Log In</h2>
+        <form onSubmit={handleSubmit} className="login-form">
+          <div className="login-input-group">
+            <label className="login-label">Email:</label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
+              className="login-input"
             />
           </div>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Password:</label>
+          <div className="login-input-group">
+            <label className="login-label">Password:</label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
+              className="login-input"
             />
           </div>
           <button
             type="submit"
-            style={{
-              width: '100%',
-              padding: '10px',
-              backgroundColor: '#FFD700',
-              color: 'black',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-            }}
+            className="login-button"
           >
             Log In
           </button>
         </form>
-        <div style={{ marginTop: '15px', textAlign: 'center' }}>
+        <div className="login-link-section">
           <p>
             Don't have an account?{' '}
             <button
               onClick={() => navigate('/signup')}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#FFD700',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-              }}
+              className="login-link"
             >
               Sign Up
             </button>

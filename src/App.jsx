@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Home from './components/Home.jsx';
 import About from './components/About.jsx';
@@ -22,9 +23,9 @@ function App() {
   const [authMode, setAuthMode] = useState('login');
   const [showSellCarForm, setShowSellCarForm] = useState(false);
   const [cars, setCars] = useState([]);
-
   const [showChat, setShowChat] = useState(false);
 
+  // ---- Handlers ----
   const handleLoginClick = () => {
     setAuthMode('login');
     setShowAuthModal(true);
@@ -64,48 +65,44 @@ function App() {
     setCars([...cars, { ...newCar, id: cars.length + 1 }]);
   };
 
-
-
+  // ---- Render ----
   return (
-    <Router>
-      <div className="App">
-        <Header
-          isLoggedIn={isLoggedIn}
-          user={user}
-          onLoginClick={handleLoginClick}
-          onSignupClick={handleSignupClick}
-          onLogout={handleLogout}
-          onSellCarClick={handleSellCarClick}
+    <div className="App">
+      <Header
+        isLoggedIn={isLoggedIn}
+        user={user}
+        onLoginClick={handleLoginClick}
+        onSignupClick={handleSignupClick}
+        onLogout={handleLogout}
+        onSellCarClick={handleSellCarClick}
+      />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/browse" element={<Browse />} />
+        <Route path="/car/:id" element={<CarDetails />} />
+        <Route path="/add-car" element={<AddCarForm onAddCar={handleAddCar} />} />
+      </Routes>
+
+      {showAuthModal && (
+        <AuthModal
+          isOpen={showAuthModal}
+          onClose={() => setShowAuthModal(false)}
+          mode={authMode}
+          onSwitchMode={setAuthMode}
+          onLogin={handleLogin}
+          onSignup={handleSignup}
         />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/browse" element={<Browse />} />
-          <Route path="/car/:id" element={<CarDetails />} />
-          <Route path="/add-car" element={<AddCarForm onAddCar={handleAddCar} />} />
-        </Routes>
-        {showAuthModal && (
-          <AuthModal
-            isOpen={showAuthModal}
-            onClose={() => setShowAuthModal(false)}
-            mode={authMode}
-            onSwitchMode={setAuthMode}
-            onLogin={handleLogin}
-            onSignup={handleSignup}
-          />
-        )}
-        {showSellCarForm && (
-          <SellCarForm onClose={handleCloseSellCarForm} />
-        )}
-        {showChat && (
-          <Chat onClose={() => setShowChat(false)} />
-        )}
-      </div>
-    </Router>
+      )}
+
+      {showSellCarForm && <SellCarForm onClose={handleCloseSellCarForm} />}
+      {showChat && <Chat onClose={() => setShowChat(false)} />}
+    </div>
   );
 }
 

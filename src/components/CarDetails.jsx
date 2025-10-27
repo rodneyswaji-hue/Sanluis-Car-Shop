@@ -1,13 +1,15 @@
-
+ 
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import Chat from './Chat.jsx';
 
 function CarDetails() {
   const { id } = useParams();
   const [car, setCar] = useState(null);
+  const [showChat, setShowChat] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:3005/cars/${id}`)
+    fetch(`http://localhost:3001/cars/${id}`)
       .then(response => response.json())
       .then(data => setCar(data));
   }, [id]);
@@ -38,9 +40,10 @@ function CarDetails() {
             <p><strong>Contact:</strong> {car.seller.contact}</p>
             <p><strong>Location:</strong> {car.seller.location}</p>
           </div>
-          <button className="bg-blue-500 text-white px-4 py-2 rounded">Contact Seller</button>
+          <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={() => setShowChat(true)}>Contact Seller</button>
         </div>
       </div>
+      {showChat && <Chat car={car} onClose={() => setShowChat(false)} />}
     </div>
   );
 }

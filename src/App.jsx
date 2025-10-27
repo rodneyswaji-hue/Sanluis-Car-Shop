@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from './component/Header.jsx';
-import Home from './component/Home.jsx';
-import About from './component/About.jsx';
-import Contact from './component/Contact.jsx';
-import Login from './component/Login.jsx';
-import Signup from './component/Signup.jsx';
-import Profile from './component/profile.jsx';
-import Browse from './component/Cardetails.jsx';
-import CarDetails from './component/Caritem.jsx';
-import AddCarForm from './component/Addcarform.jsx';
-import SellCarForm from './component/Sellcarform.jsx';
-import Chat from './component/Chart.jsx';
-import AuthModal from './component/Authmodal.jsx';
+import Header from './components/Header.jsx';
+import Home from './components/Home.jsx';
+import About from './components/About.jsx';
+import Contact from './components/Contact.jsx';
+import Login from './components/Login.jsx';
+import Signup from './components/Signup.jsx';
+import Profile from './components/Profile.jsx';
+import Browse from './components/Browse.jsx';
+import CarDetails from './components/CarDetails.jsx';
+import AddCarForm from './components/AddCarForm.jsx';
+import SellCarForm from './components/SellCarForm.jsx';
+import Chat from './components/Chat.jsx';
+import AuthModal from './components/AuthModal.jsx';
 import './App.css';
 
 function App() {
@@ -22,7 +22,7 @@ function App() {
   const [authMode, setAuthMode] = useState('login');
   const [showSellCarForm, setShowSellCarForm] = useState(false);
   const [cars, setCars] = useState([]);
-  const [selectedCar, setSelectedCar] = useState(null);
+
   const [showChat, setShowChat] = useState(false);
 
   const handleLoginClick = () => {
@@ -64,10 +64,7 @@ function App() {
     setCars([...cars, { ...newCar, id: cars.length + 1 }]);
   };
 
-  const handleSelectCar = (car) => {
-    setSelectedCar(car);
-    setShowChat(true);
-  };
+
 
   return (
     <Router>
@@ -104,8 +101,8 @@ function App() {
         {showSellCarForm && (
           <SellCarForm onClose={handleCloseSellCarForm} />
         )}
-        {showChat && selectedCar && (
-          <Chat car={selectedCar} onClose={() => setShowChat(false)} />
+        {showChat && (
+          <Chat onClose={() => setShowChat(false)} />
         )}
       </div>
     </Router>

@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import CarList from './CarList';
 
@@ -12,7 +13,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch('https://json-server-vercel-sand-two.vercel.app/cars')
+    fetch('http://localhost:3005/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);
@@ -32,7 +33,7 @@ function Browse() {
   });
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 h-screen">
       <h1 className="text-3xl font-bold mb-8">Browse Cars</h1>
       <div className="mb-8">
         <div className="mb-4">
@@ -94,7 +95,7 @@ function Browse() {
         />
         </div>
       </div>
-      <CarList cars={filteredCars} onSelectCar={() => {}} />
+      <CarList cars={filteredCars} />
     </div>
   );
 }

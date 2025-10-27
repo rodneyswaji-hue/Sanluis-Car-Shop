@@ -4,6 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(to bottom, #FFD200, #FFEBAA);
 }
 
 .signup-form-container {

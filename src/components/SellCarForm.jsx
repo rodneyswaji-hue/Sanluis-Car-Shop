@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './SellCarForm.css';
 
-const SellCarForm = ({ onClose }) => {
+const SellCarForm = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     make: '',
     model: '',
     year: '',
     price: '',
     description: '',
-    photos: [] 
+    photos: []
   });
 
   const handleChange = (e) => {
@@ -22,16 +24,15 @@ const SellCarForm = ({ onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     console.log('Submitting car details:', formData);
- 
 
     alert('Car listing submitted!');
-    onClose();
+    navigate('/');
   };
 
   return (
-    <div className="sell-car-form-overlay">
+    <div className="sell-car-form-page h-screen">
       <div className="sell-car-form">
         <h2>Sell a Car</h2>
         <form onSubmit={handleSubmit}>
@@ -43,7 +44,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.make}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="model">Model:</label>
           <input
@@ -53,7 +54,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.model}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="year">Year:</label>
           <input
@@ -63,7 +64,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.year}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="price">Price:</label>
           <input
@@ -73,7 +74,7 @@ const SellCarForm = ({ onClose }) => {
             value={formData.price}
             onChange={handleChange}
             required
-          /><br /><br />
+          />
 
           <label htmlFor="description">Description:</label>
           <textarea
@@ -81,7 +82,7 @@ const SellCarForm = ({ onClose }) => {
             name="description"
             value={formData.description}
             onChange={handleChange}
-          /><br /><br />
+          />
 
           <label htmlFor="photos">Upload Photos:</label>
           <input
@@ -91,10 +92,9 @@ const SellCarForm = ({ onClose }) => {
             multiple
             accept="image/*"
             onChange={handleFileChange}
-          /><br /><br />
+          />
 
           <button type="submit">Submit</button>
-          <button type="button" onClick={onClose}>Cancel</button>
         </form>
       </div>
     </div>

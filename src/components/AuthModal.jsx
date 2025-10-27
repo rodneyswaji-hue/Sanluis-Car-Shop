@@ -1,3 +1,5 @@
+AuthModel.jsx
+
 import React, { useState } from 'react';
 
 function AuthModal({ isOpen, onClose, mode, onSwitchMode, onLogin, onSignup }) {

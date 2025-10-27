@@ -12,7 +12,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch('https://json-server-vercel-sand-two.vercel.app/cars')
+    fetch('http://localhost:3005/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);

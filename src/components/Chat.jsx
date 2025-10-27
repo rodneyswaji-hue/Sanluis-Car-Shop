@@ -56,7 +56,7 @@ function Chat({ car, onClose }) {
     setNewMessage("");
 
     const url = chatId
-      ? `http://localhost:3005/chats/${chatId}`
+      ?` http://localhost:3005/chats/${chatId}`
       : `http://localhost:3005/chats`;
 
     const method = chatId ? "PATCH" : "POST";

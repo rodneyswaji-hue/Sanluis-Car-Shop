@@ -1,5 +1,7 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './Signup.css';
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -18,101 +20,62 @@ function Signup() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     alert('Account created successfully!');
     navigate('/');
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FFD700', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '20px',
-        borderRadius: '8px',
-        width: '400px',
-        maxWidth: '90%',
-      }}>
-        <h2 style={{ marginBottom: '20px', textAlign: 'center' }}>Sign Up</h2>
-        <form onSubmit={handleSubmit}>
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Name:</label>
+    <div className="signup-page">
+      <div className="signup-form-container">
+        <h2 className="signup-title">Sign Up</h2>
+        <form onSubmit={handleSubmit} className="signup-form">
+          <div className="signup-input-group">
+            <label className="signup-label">Name:</label>
             <input
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
+              className="signup-input"
             />
           </div>
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Email:</label>
+          <div className="signup-input-group">
+            <label className="signup-label">Email:</label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
+              className="signup-input"
             />
           </div>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Password:</label>
+          <div className="signup-input-group">
+            <label className="signup-label">Password:</label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
+              className="signup-input"
             />
           </div>
           <button
             type="submit"
-            style={{
-              width: '100%',
-              padding: '10px',
-              backgroundColor: '#FFD700',
-              color: 'black',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-            }}
+            className="signup-button"
           >
             Sign Up
           </button>
         </form>
-        <div style={{ marginTop: '15px', textAlign: 'center' }}>
+        <div className="signup-link-section">
           <p>
             Already have an account?{' '}
             <button
               onClick={() => navigate('/login')}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#FFD700',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-              }}
+              className="signup-link"
             >
               Log In
             </button>

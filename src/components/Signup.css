@@ -1,9 +1,11 @@
+
 .signup-page {
   min-height: 100vh;
   background-color: #FFD700;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(to bottom, #FFD200, #FFEBAA);
 }
 
 .signup-form-container {

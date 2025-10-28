@@ -7,7 +7,7 @@ function CarDetails() {
   const [car, setCar] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3005/cars/${id}`)
+    fetch(` https://phase-2-final-project-my2p4ufzf-collins-alphas-projects.vercel.app${id}`)
       .then(response => response.json())
       .then(data => setCar(data));
   }, [id]);

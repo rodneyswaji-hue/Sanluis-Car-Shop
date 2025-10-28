@@ -2,7 +2,7 @@ import React from 'react';
 
 function Contact() {
   return (
-    <div>
+    <div style={{ height: '100vh' }}>
       {}
       <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(90deg, #FDBE34 0%, #FFC107 100%)', padding: '60px 100px', borderRadius: '16px', margin: '80px auto', maxWidth: '1100px' }}>
         <div style={{ color: '#fff', maxWidth: '45%' }}>
@@ -21,7 +21,7 @@ function Contact() {
 
       {}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '30px 100px 80px' }}>
-        <div style={{ backgroundColor: '#FDBE34', color: '#fff', borderRadius: '6px', width: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>✉️</div>
+        <div style={{ backgroundColor: '#FDBE34', color: '#fff', borderRadius: '6px', width: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}>✉</div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <strong style={{ color: '#000', fontWeight: '600', fontSize: '16px' }}>hello@sanluisautos.com</strong>
           <span style={{ color: '#555', fontSize: '14px' }}>Available 24 hrs a day</span>

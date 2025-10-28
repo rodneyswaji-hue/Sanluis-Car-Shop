@@ -1,0 +1,55 @@
+.sell-car-form input,
+.sell-car-form textarea,
+.sell-car-form select {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ccc !important;
+}
+
+.sell-car-form input::placeholder,
+.sell-car-form textarea::placeholder {
+  color: #666 !important;
+}
+
+.sell-car-form button[type="submit"] {
+  background-color: #007bff !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.sell-car-form-page {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.sell-car-form {
+  background: rgb(22, 10, 10);
+  padding: 24px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.sell-car-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sell-car-form button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.sell-car-form button:hover {
+  opacity: 0.9;
+}

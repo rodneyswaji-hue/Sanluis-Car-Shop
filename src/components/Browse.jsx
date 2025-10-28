@@ -13,7 +13,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch(` https://phase-2-final-project-my2p4ufzf-collins-alphas-projects.vercel.app$(id`)
+    fetch('/api/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);

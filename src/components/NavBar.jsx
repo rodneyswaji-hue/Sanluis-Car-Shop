@@ -1,10 +1,6 @@
-NavBar.jsx
-
-
 import { Link } from 'react-router-dom'
 
-
-export default function Navbar(){
+export default function NavBar(){
     return (
         <header className="bg-white shadow">
             <nav className="container mx-auto px-4 py-3 flex items-center justify-between">

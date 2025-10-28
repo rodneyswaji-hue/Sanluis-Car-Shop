@@ -6,7 +6,7 @@ function CarDetails() {
   const [car, setCar] = useState(null);
 
   useEffect(() => {
-    fetch(`https://json-server-vercel-8pre.vercel.app/cars/${id}`)
+    fetch(`http://localhost:3005/cars/${id}`)
       .then(response => response.json())
       .then(data => setCar(data));
   }, [id]);
@@ -39,7 +39,7 @@ function CarDetails() {
           </div>
           <button className="bg-blue-500 text-white px-4 py-2 rounded">Contact Seller</button>
         </div>
-      </div>
+      </div> 
     </div>
   );
 }

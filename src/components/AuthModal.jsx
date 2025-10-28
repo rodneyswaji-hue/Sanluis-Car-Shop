@@ -1,177 +1,167 @@
 
 import React, { useState } from 'react';
 
-function AuthModal({ isOpen, onClose, mode, onSwitchMode, onLogin, onSignup }) {
+function AddCarForm({ onAddCar }) {
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    name: '',
+    brand: '',
+    model: '',
+    price: '',
+    year: '',
+    condition: '',
+    description: '',
+    image_url: '',
+    source: '',
+    seller: {
+      name: '',
+      contact: ''
+    }
   });
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    if (name === 'sellerName' || name === 'sellerContact') {
+      setFormData(prev => ({
+        ...prev,
+        seller: {
+          ...prev.seller,
+          [name === 'sellerName' ? 'name' : 'contact']: value
+        }
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (mode === 'login') {
-      onLogin(formData);
-    } else {
-      onSignup(formData);
+    if (formData.brand && formData.model && formData.price && formData.year && formData.condition && formData.image_url && formData.source && formData.seller.name && formData.seller.contact) {
+      onAddCar({
+        ...formData,
+        price: parseInt(formData.price),
+        year: parseInt(formData.year)
+      });
+      setFormData({
+        brand: '',
+        model: '',
+        price: '',
+        year: '',
+        condition: '',
+        description: '',
+        image_url: '',
+        source: '',
+        seller: {
+          name: '',
+          contact: ''
+        }
+      });
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 1000,
-    }}>
-      <div style={{
-        backgroundColor: 'white',
-        padding: '20px',
-        borderRadius: '8px',
-        width: '400px',
-        maxWidth: '90%',
-      }}>
-        <h2 style={{ marginBottom: '20px', textAlign: 'center' }}>
-          {mode === 'login' ? 'Log In' : 'Sign Up'}
-        </h2>
-        <form onSubmit={handleSubmit}>
-          {mode === 'signup' && (
-            <div style={{ marginBottom: '15px' }}>
-              <label style={{ display: 'block', marginBottom: '5px' }}>Name:</label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                style={{
-                  width: '100%',
-                  padding: '8px',
-                  border: '1px solid #ccc',
-                  borderRadius: '4px',
-                  boxSizing: 'border-box',
-                }}
-              />
-            </div>
-          )}
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Email:</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
-            />
-          </div>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '5px' }}>Password:</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              style={{
-                width: '100%',
-                padding: '8px',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                boxSizing: 'border-box',
-              }}
-            />
-          </div>
-          <button
-            type="submit"
-            style={{
-              width: '100%',
-              padding: '10px',
-              backgroundColor: '#FFD700',
-              color: 'black',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-            }}
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-8">Sell Your Car</h1>
+      <form onSubmit={handleSubmit} className="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input
+            type="text"
+            name="brand"
+            placeholder="Brand"
+            value={formData.brand}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+          <input
+            type="text"
+            name="model"
+            placeholder="Model"
+            value={formData.model}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+          <input
+            type="number"
+            name="price"
+            placeholder="Price"
+            value={formData.price}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+          <input
+            type="number"
+            name="year"
+            placeholder="Year"
+            value={formData.year}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+          <select
+            name="condition"
+            value={formData.condition}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
           >
-            {mode === 'login' ? 'Log In' : 'Sign Up'}
-          </button>
-        </form>
-        <div style={{ marginTop: '15px', textAlign: 'center' }}>
-          {mode === 'login' ? (
-            <p>
-              Don't have an account?{' '}
-              <button
-                onClick={() => onSwitchMode('signup')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#FFD700',
-                  cursor: 'pointer',
-                  textDecoration: 'underline',
-                }}
-              >
-                Sign Up
-              </button>
-            </p>
-          ) : (
-            <p>
-              Already have an account?{' '}
-              <button
-                onClick={() => onSwitchMode('login')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#FFD700',
-                  cursor: 'pointer',
-                  textDecoration: 'underline',
-                }}
-              >
-                Log In
-              </button>
-            </p>
-          )}
+            <option value="">Select Condition</option>
+            <option value="New">New</option>
+            <option value="Used">Used</option>
+          </select>
+          <input
+            type="text"
+            name="sellerName"
+            placeholder="Your Name"
+            value={formData.seller.name}
+            onChange={handleChange}
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
         </div>
+        <textarea
+          name="description"
+          placeholder="Description"
+          value={formData.description}
+          onChange={handleChange}
+          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mt-4"
+          rows="3"
+        />
+        <input
+          type="text"
+          name="image_url"
+          placeholder="Image URL"
+          value={formData.image_url}
+          onChange={handleChange}
+          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mt-4"
+          required
+        />
+        <input
+          type="email"
+          name="sellerContact"
+          placeholder="Your Email"
+          value={formData.seller.contact}
+          onChange={handleChange}
+          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mt-4"
+          required
+        />
+        <input
+          type="text"
+          name="source"
+          placeholder="Source URL (optional)"
+          value={formData.source}
+          onChange={handleChange}
+          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mt-4"
+        />
         <button
-          onClick={onClose}
-          style={{
-            position: 'absolute',
-            top: '10px',
-            right: '10px',
-            background: 'none',
-            border: 'none',
-            fontSize: '20px',
-            cursor: 'pointer',
-            color: 'black',
-          }}
+          type="submit"
+          className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-colors mt-6"
         >
-          ×
+          Add Car Listing
         </button>
-      </div>
+      </form>
     </div>
   );
 }
 
-export default AuthModal;
+export default AddCarForm;

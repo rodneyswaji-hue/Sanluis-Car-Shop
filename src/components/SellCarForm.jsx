@@ -1,7 +1,9 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './Sellcarform.css';
 import './SellCarForm.css';
+src/components/SellCarForm.jsx
 
 const SellCarForm = () => {
   const navigate = useNavigate();

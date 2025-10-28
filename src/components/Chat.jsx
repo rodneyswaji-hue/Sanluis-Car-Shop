@@ -14,6 +14,7 @@ function Chat({ car, onClose }) {
   }, [messages]);
 
 
+  
   useEffect(() => {
     if (!car?.id) return;
 

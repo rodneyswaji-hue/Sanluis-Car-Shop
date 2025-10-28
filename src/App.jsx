@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Home from './components/Home';
-import Browse from './components/Browse';
-import CarDetails from './components/CarDetails.jsx';
-import About from './components/About';
-import Contact from './components/Contact';
-import Login from './components/Login.jsx';
-import Signup from './components/Signup.jsx';
-import Profile from './components/Profile.jsx';
-import AddCarForm from './components/AddCarForm.jsx';
-import SellCarForm from './components/SellCarForm.jsx';
-import Footer from './components/Footer.jsx';
+import Header from './component/Header';
+import Home from './component/Home';
+import Browse from './component/Browse';
+import CarDetails from './component/Cardetails.jsx';
+import About from './component/About';
+import Contact from './component/Contact';
+import Login from './component/Login.jsx';
+import Signup from './component/Signup.jsx';
+import Profile from './component/Profile.jsx';
+import AddCarForm from './component/Addcarform.jsx';
+import SellCarForm from './component/Sellcarform.jsx';
+import Footer from './component/footer.jsx';
 import './App.css';
 
 function App() {

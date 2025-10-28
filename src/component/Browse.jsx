@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import CarList from './CarList';
+import CarList from './Carlist';
 
 function Browse() {
   const [cars, setCars] = useState([]);
@@ -12,7 +12,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch('http://localhost:3005/cars')
+    fetch('https://json-server-vercel-8pre.vercel.app/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);

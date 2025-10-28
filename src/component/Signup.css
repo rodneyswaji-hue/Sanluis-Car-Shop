@@ -13,11 +13,13 @@
   border-radius: 8px;
   width: 400px;
   max-width: 90%;
+  color: white;
 }
 
 .signup-title {
   margin-bottom: 20px;
   text-align: center;
+  color: white;
 }
 
 .signup-form {
@@ -32,6 +34,7 @@
 .signup-label {
   display: block;
   margin-bottom: 5px;
+  color: white;
 }
 
 .signup-input {
@@ -40,6 +43,7 @@
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
+  color: black;
 }
 
 .signup-button {

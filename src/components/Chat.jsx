@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from "react";
 
 function Chat({ car, onClose }) {
@@ -13,6 +14,7 @@ function Chat({ car, onClose }) {
   }, [messages]);
 
 
+  
   useEffect(() => {
     if (!car?.id) return;
 

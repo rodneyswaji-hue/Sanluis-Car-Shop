@@ -1,5 +1,5 @@
+
 import React, { useState, useEffect } from 'react';
-<<<<<<< HEAD
 import CarList from './Carlist';
 
 function Browse() {
@@ -13,7 +13,7 @@ function Browse() {
   const [selectedType, setSelectedType] = useState('used');
 
   useEffect(() => {
-    fetch('https://json-server-vercel-8pre.vercel.app/cars')
+    fetch('http://localhost:3005/cars')
       .then(response => response.json())
       .then(data => setCars(data));
   }, []);
@@ -34,12 +34,7 @@ function Browse() {
 
   return (
     <div className="container mx-auto px-4 py-8 h-screen">
-=======
-<<<<<<<< HEAD:src/component/Cardetails.jsx
 import { useParams } from 'react-router-dom';
-========
-import CarList from './CarList';
->>>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385:src/components/Browse.jsx
 
 function CarDetails() {
   const { id } = useParams();
@@ -57,13 +52,11 @@ function CarDetails() {
 
   return (
     <div className="container mx-auto px-4 py-8 h-screen">
-<<<<<<<< HEAD:src/component/Cardetails.jsx
       <h1 className="text-3xl font-bold mb-8">{car.brand} {car.model}</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
           <img src={car.image_url} alt={car.model} className="w-full h-96 object-cover rounded-lg" />
-========
->>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385
+
       <h1 className="text-3xl font-bold mb-8">Browse Cars</h1>
       <div className="mb-8">
         <div className="mb-4">
@@ -89,7 +82,6 @@ function CarDetails() {
             />
             Auction Cars
           </label>
-<<<<<<< HEAD
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <input
@@ -127,8 +119,6 @@ function CarDetails() {
         </div>
       </div>
       <CarList cars={filteredCars} />
-=======
->>>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385:src/components/Browse.jsx
         </div>
         <div>
           <p className="text-2xl font-bold mb-4">${car.price.toLocaleString()}</p>
@@ -148,17 +138,8 @@ function CarDetails() {
           <button className="bg-blue-500 text-white px-4 py-2 rounded">Contact Seller</button>
         </div>
       </div>
-<<<<<<<< HEAD:src/component/Cardetails.jsx
-========
-      <CarList cars={filteredCars} />
->>>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385:src/components/Browse.jsx
->>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385
     </div>
   );
 }
 
-<<<<<<< HEAD
 export default Browse;
-=======
-export default CarDetails;
->>>>>>> 6e26a56e9a58ce6baa408f237a93c2b7bcc6a385

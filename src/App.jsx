@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Home from './components/Home';
 import Browse from './components/Browse';
@@ -24,26 +25,28 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <Header
-        isLoggedIn={isLoggedIn}
-        user={user}
-        onLogout={handleLogout}
-      />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/browse" element={<Browse />} />
-        <Route path="/car/:id" element={<CarDetails />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/add-car" element={<AddCarForm />} />
-        <Route path="/sell-car" element={<SellCarForm />} />
-      </Routes>
-      <Footer />
-    </div>
+    <Router>
+      <div className="App">
+        <Header
+          isLoggedIn={isLoggedIn}
+          user={user}
+          onLogout={handleLogout}
+        />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/browse" element={<Browse />} />
+          <Route path="/car/:id" element={<CarDetails />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/add-car" element={<AddCarForm />} />
+          <Route path="/sell-car" element={<SellCarForm />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

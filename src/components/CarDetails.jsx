@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -39,7 +40,7 @@ function CarDetails() {
           </div>
           <button className="bg-blue-500 text-white px-4 py-2 rounded">Contact Seller</button>
         </div>
-      </div> 
+      </div>
     </div>
   );
 }
